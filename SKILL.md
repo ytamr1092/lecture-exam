@@ -59,4 +59,4 @@ If it prints `FIX expl` lines, those explanations name an old option letter: rep
 
 If an old quiz has no reasons for wrong options (or its explanations are mostly English), run it with `--extract` to get quiz.json, write `why` for every question and fix weak `expl`, then build with `build_quiz.py`. Do every question, in several parts for long quizzes.
 
-Built quizzes already include: grouped review of wrong answers with colours kept, retry of wrong answers, and PDF saving (answer key, the student's solution with red/green, or mistakes only).
+Built quizzes already include: a timer (whole quiz in minutes, or seconds per question shown one at a time), grouped review of wrong answers with colours kept, retry of wrong answers, and PDF saving (answer key, the student's solution with red/green, or mistakes only).
