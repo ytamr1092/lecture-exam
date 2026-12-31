@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b5c">
+<title>__TITLE__</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f2f5f7;--card:#fff;--ink:#16202a;--muted:#5a6a78;--line:#e0e6ec;
+  --accent:#0f6b5c;--accent-2:#0a4f44;--accent-soft:#e6f2ef;
+  --ok:#136c42;--ok-bg:#e9f7ee;--ok-line:#79c39b;
+  --no:#b3261e;--no-bg:#fdecea;--no-line:#eb9f97;
+  --surface:#fff;--surface-2:#fbfcfd;--surface-3:#eef2f5;--surface-4:#e8edf1;
+  --head-bg:#0f6b5c;--head-ink:#fff;--ok-ink:#fff;--no-ink:#fff;
+  --ok-text:#0d3f27;--no-text:#6b1a15;--expl-ink:#243440;
+  --r:14px;color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1519;--card:#161f26;--ink:#e9eff3;--muted:#9fb0bd;--line:#2a3742;
+  --accent:#2aa892;--accent-2:#8ee6d2;--accent-soft:#12302a;
+  --ok:#3fd98a;--ok-bg:#0f2a1f;--ok-line:#1f6b47;
+  --no:#ff7a7a;--no-bg:#2a1414;--no-line:#7a2b26;
+  --surface:#161f26;--surface-2:#1a242c;--surface-3:#212d36;--surface-4:#2a3741;
+  --head-bg:#14453c;--head-ink:#d8f3ec;--ok-ink:#07241a;--no-ink:#2a0b0b;
+  --ok-text:#c9f7dd;--no-text:#ffd0cc;--expl-ink:#dbe9ef;
+  color-scheme:dark;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+  font-size:16px;line-height:1.5;overflow-x:clip}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hide{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.topbar{position:sticky;top:0;z-index:40;background:var(--surface);
+  border-bottom:1px solid var(--line);padding:8px 10px 6px;
+  padding-top:calc(8px + env(safe-area-inset-top))}
+.tb-inner{max-width:760px;margin:0 auto}
+.tb-row{display:flex;align-items:center;gap:8px}
+.tb-title{font-weight:700;font-size:15px;line-height:1.2;min-width:0;flex:1 1 auto}
+.tb-title span{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:2px}
+.iconbtn{flex:0 0 auto;min-width:44px;min-height:44px;border:1px solid var(--line);
+  border-radius:11px;background:var(--surface);font-size:13px;font-weight:600;padding:0 10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--accent)}
+.iconbtn:active{background:var(--accent-soft)}
+.tb-stats{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--surface-3);color:var(--muted)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.no{background:var(--no-bg);color:var(--no)}
+.chip.go{background:var(--accent-soft);color:var(--accent-2)}
+.progress{height:5px;background:var(--surface-4);border-radius:99px;overflow:hidden;margin-top:7px}
+.progress>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.warn{margin:8px 0 0;background:#fff5e5;border:1px solid #f0d9a8;color:#7a5200;
+  border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45}
+
+/* layout */
+main{max-width:none;margin:0 auto;padding:12px 10px 40px}
+.slide{scroll-margin-top:170px;margin-bottom:22px}
+.slide-head{background:var(--head-bg);color:var(--head-ink);border-radius:var(--r);padding:10px 12px;
+  display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.slide-num{flex:0 0 auto;background:rgba(255,255,255,.18);border-radius:9px;padding:4px 9px;
+  font-weight:700;font-size:14px;white-space:nowrap}
+.slide-topic{font-size:12.5px;line-height:1.35;direction:ltr;text-align:left;opacity:.95;min-width:0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 12px 10px;margin-bottom:10px}
+.q-head{display:flex;gap:8px;align-items:flex-start;direction:ltr;text-align:left}
+.q-num{flex:0 0 auto;font-weight:700;font-size:12.5px;color:var(--accent-2);
+  background:var(--accent-soft);border-radius:7px;padding:2px 7px;margin-top:1px;font-variant-numeric:tabular-nums}
+.q-text{flex:1 1 auto;min-width:0;font-size:calc(15.5px * var(--q-scale));line-height:1.45;font-weight:600;word-wrap:break-word;overflow-wrap:anywhere}
+.opts{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.opt{width:100%;display:flex;gap:9px;align-items:flex-start;text-align:left;direction:ltr;
+  border:1.5px solid var(--line);background:var(--surface-2);border-radius:11px;
+  padding:10px 10px;min-height:48px;font-size:calc(14.5px * var(--q-scale));line-height:1.4;color:var(--ink);
+  transition:background .12s,border-color .12s}
+.opt:active{background:var(--surface-3)}
+.opt .lt{flex:0 0 auto;width:calc(24px * var(--q-scale));height:calc(24px * var(--q-scale));border-radius:7px;background:var(--surface-3);color:var(--muted);
+  font-weight:700;font-size:calc(13px * var(--q-scale));display:flex;align-items:center;justify-content:center}
+.opt .tx{flex:1 1 auto;min-width:0;word-wrap:break-word;overflow-wrap:anywhere}
+.opt .mk{flex:0 0 auto;font-weight:700;font-size:15px;width:18px;text-align:center;margin-top:2px}
+.q.done .opt{cursor:default}
+.opt.right{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-text)}
+.opt.right .lt{background:var(--ok);color:var(--ok-ink)}
+.opt.right .mk{color:var(--ok)}
+.opt.wrong{background:var(--no-bg);border-color:var(--no-line);color:var(--no-text)}
+.opt.wrong .lt{background:var(--no);color:var(--no-ink)}
+.opt.wrong .mk{color:var(--no)}
+.opt.dim{opacity:.72}
+.expl{margin-top:9px;border-inline-start:4px solid var(--accent);background:var(--accent-soft);
+  border-radius:0 10px 10px 0;padding:8px 10px}
+.expl-lbl{font-size:calc(11.5px * var(--q-scale));font-weight:700;color:var(--accent-2);margin-bottom:2px}
+.expl-tx{direction:ltr;text-align:left;font-size:calc(13.5px * var(--q-scale));line-height:1.45;color:var(--expl-ink);word-wrap:break-word;overflow-wrap:anywhere}
+.expl-tx,.why-r{direction:rtl;text-align:right;line-height:1.8}
+.why{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.why-h{direction:rtl;text-align:right;font-weight:700;color:var(--no);font-size:calc(13px * var(--q-scale))}
+.why-i{margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--surface)}
+.why-o{direction:ltr;text-align:left;font-size:calc(13px * var(--q-scale));color:var(--muted)}
+.why-r{font-size:calc(14px * var(--q-scale));color:var(--expl-ink)}
+/* slide result bar */
+.sbar{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13.5px;
+  border:1px solid var(--line);background:var(--surface)}
+.sbar .ln{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sbar .lbl{font-weight:700;color:var(--muted);font-size:12px}
+.sbar .val{font-weight:700;border-radius:999px;padding:2px 9px;background:var(--surface-3);color:var(--muted);font-size:12.5px}
+.sbar .val.ok{color:var(--ok);background:var(--ok-bg)}
+.sbar .val.no{color:var(--no);background:var(--no-bg)}
+.sbar .wrongs{margin-top:6px;font-size:13px;color:var(--no);word-wrap:break-word;overflow-wrap:anywhere}
+.sbar .wrongs b{font-weight:700}
+.sbar .pending{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.sbar.full{background:var(--accent-soft);border-color:#bfdcd4}
+
+/* final summary */
+#final{margin-top:26px;background:var(--surface);border:2px solid var(--accent);border-radius:16px;
+  padding:14px 12px;scroll-margin-top:170px}
+#final h2{margin:0 0 4px;font-size:18px}
+#final .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.bigscore{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.bigscore .num{font-size:34px;font-weight:800;color:var(--accent-2);line-height:1;font-variant-numeric:tabular-nums}
+.bigscore .of{font-size:14px;color:var(--muted)}
+.bigscore .pct{font-size:15px;font-weight:700;background:var(--accent-soft);color:var(--accent-2);
+  border-radius:999px;padding:3px 10px}
+.sumstats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.sumstats .chip{font-size:13px;padding:5px 11px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{min-height:46px;border-radius:11px;padding:0 14px;font-weight:700;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--accent);
+  background:var(--head-bg);color:var(--head-ink)}
+.btn:active{background:var(--accent-2)}
+.btn.ghost{background:var(--surface);color:var(--accent)}
+.btn.ghost:active{background:var(--accent-soft)}
+.btn[disabled]{opacity:.45}
+.wronglist{margin-top:14px}
+.wronglist h3{font-size:14px;margin:0 0 8px;color:var(--no)}
+.wgroup{border-top:1px solid var(--line);padding:9px 0}
+.wgroup .wt{font-weight:700;font-size:13.5px;margin-bottom:5px}
+.wgroup .wt span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.witem{display:block;width:100%;text-align:right;font-size:13px;line-height:1.5;
+  padding:7px 9px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:5px}
+.witem:active{background:var(--surface-3)}
+.witem .wl1{display:block;text-align:right}
+.witem .wl2{display:block;direction:ltr;text-align:left;font-size:12px;color:var(--muted);
+  margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.witem .qn{font-weight:700;color:var(--accent-2);direction:ltr;display:inline-block}
+.witem .mi{direction:ltr;display:inline-block;font-size:12.5px;color:var(--muted)}
+.witem .mc{direction:ltr;display:inline-block;font-size:12.5px;color:var(--ok);font-weight:600}
+.empty{color:var(--muted);font-size:13.5px;padding:6px 0}
+textarea#report{width:100%;min-height:150px;margin-top:10px;border:1px solid var(--line);
+  border-radius:10px;padding:9px;font-size:12.5px;line-height:1.5;direction:rtl;
+  font-family:inherit;background:var(--surface-2);color:var(--ink);resize:vertical}
+
+/* jump sheet */
+.veil{position:fixed;inset:0;background:rgba(12,24,30,.45);z-index:60;display:none}
+.veil.on{display:block}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:61;background:var(--surface);
+  border-radius:18px 18px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));
+  max-height:78vh;overflow:auto;display:none;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.sheet.on{display:block}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet-h b{font-size:15px}
+.sheet-h button{min-height:40px;padding:0 10px;border-radius:9px;background:var(--surface-3);font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
+.gbtn{border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--surface-2);
+  font-size:12.5px;font-weight:700;text-align:center;min-height:52px;display:flex;
+  flex-direction:column;justify-content:center;gap:2px}
+.gbtn small{font-weight:400;color:var(--muted);font-size:10.5px}
+.gbtn.part{border-color:#bfdcd4;background:var(--accent-soft)}
+.gbtn.done{border-color:var(--ok-line);background:var(--ok-bg)}
+.gbtn.done small{color:var(--ok)}
+
+/* toast */
+#toast{position:fixed;inset-inline:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;
+  display:flex;justify-content:center;pointer-events:none}
+#toast div{background:#16202a;color:#fff;border-radius:11px;padding:9px 14px;font-size:13.5px;
+  max-width:92vw;text-align:center;opacity:0;transform:translateY(8px);transition:.2s}
+#toast.on div{opacity:1;transform:none}
+.modebar{background:#fff8e8;border:1px solid #f0d9a8;border-radius:12px;padding:9px 11px;
+  font-size:13px;color:#7a5200;display:flex;gap:8px;align-items:center;justify-content:space-between;
+  margin-bottom:12px;flex-wrap:wrap}
+.modebar button{min-height:40px;border-radius:9px;background:var(--surface);border:1px solid #e3c98a;
+  padding:0 10px;font-weight:700;font-size:12.5px;color:#7a5200}
+@media (max-width:360px){
+  .tb-title{font-size:13.5px}
+  .tb-title span{display:none}
+  .iconbtn{font-size:12px;padding:0 8px;min-width:40px;min-height:42px}
+}
+@media (max-width:420px){
+  body{font-size:15.5px}
+  .q-text{font-size:calc(15px * var(--q-scale))}
+  .opt{font-size:calc(14px * var(--q-scale));padding:9px}
+  main{padding:10px 8px 40px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+}
+@media print{.topbar,.sheet,.veil,#toast,.btnrow{display:none}}
+
+.flash{animation:fl 1.4s ease}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(15,107,92,.55)}70%{box-shadow:0 0 0 10px rgba(15,107,92,0)}100%{box-shadow:0 0 0 0 rgba(15,107,92,0)}}
+
+body.review .sbar{display:none}
+body.review .slide-head{background:#7a5200}
+
+.tablet-only{display:none}
+@media screen and (min-width:768px){
+  :root{--quiz-header:130px;--quiz-gutter:clamp(20px,2.6vw,36px)}
+  .topbar{padding:calc(12px + env(safe-area-inset-top)) var(--quiz-gutter) 11px;
+    box-shadow:0 2px 10px rgba(22,32,42,.05)}
+  .tb-inner{max-width:1176px}
+  .tb-row{gap:10px}
+  .tb-title{font-size:19px}
+  .tb-title span{font-size:13px;margin-top:4px}
+  .iconbtn{min-height:46px;font-size:14px;padding-inline:13px}
+  #btnJump,.sheet,.sheet.on,.veil,.veil.on{display:none}
+  #btnTablet{display:inline-flex}
+  #btnTablet[aria-expanded="true"]{background:var(--accent-soft);border-color:#bfdcd4;color:var(--accent-2)}
+  .tb-stats{gap:8px;margin-top:9px}
+  .chip{font-size:13px;padding:4px 11px}
+  .progress{height:6px;margin-top:8px}
+  .current-topic{display:block;direction:ltr;text-align:left;overflow-wrap:anywhere;
+    color:var(--muted);font-size:14px;font-weight:600;line-height:1.35;margin:8px 0 0}
+  .quiz-layout{max-width:calc(1176px + 2 * var(--quiz-gutter));margin-inline:auto;
+    padding:20px var(--quiz-gutter) 48px;display:grid;
+    grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(18px,2.4vw,30px)}
+  body.tablet-nav-open .quiz-layout{grid-template-columns:clamp(160px,22vw,252px) minmax(0,1fr)}
+  .tablet-nav{display:none}
+  body.tablet-nav-open .tablet-nav{display:flex}
+  .tablet-nav{position:sticky;top:calc(var(--quiz-header) + 16px);
+    max-block-size:calc(100vh - var(--quiz-header) - 64px);
+    max-block-size:calc(100dvh - var(--quiz-header) - 64px);
+    min-block-size:0;min-inline-size:0;flex-direction:column;grid-row:1;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .tablet-nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 12px;border-bottom:1px solid var(--line)}
+  .tablet-nav-head h2{font-size:17px;margin:0}
+  .tablet-nav-head button{min-height:44px;min-width:44px;
+    color:var(--accent-2);border-radius:9px;font-size:13px;font-weight:700}
+  .tablet-nav-head button:active{background:var(--accent-soft)}
+  .tablet-nav-scroll{display:grid;gap:7px;min-block-size:0;overflow:auto;
+    overscroll-behavior:contain;scrollbar-gutter:stable;padding:9px}
+  .side-jump{min-height:55px;min-width:0;display:grid;grid-template-columns:1fr auto;gap:5px 7px;
+    align-content:center;align-items:center;text-align:start;padding:7px 9px;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:14px;font-weight:700}
+  .side-jump small{color:var(--muted);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+  .side-jump[aria-current="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+  .side-jump.part .side-meter>i{background:var(--accent)}
+  .side-jump.done .side-meter>i{background:var(--ok)}
+  .side-meter{display:block;grid-column:1/-1;height:4px;border-radius:99px;background:var(--surface-4);overflow:hidden}
+  .side-meter>i{display:block;height:100%;width:0;border-radius:inherit}
+  .side-jump[aria-current="true"] .side-meter{background:#d0e2dc}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+  main{width:100%;min-width:0;max-width:none;padding:0;margin:0}
+  .slide,.q,#final{scroll-margin-top:calc(var(--quiz-header) + 16px)}
+  .slide{margin-bottom:28px}
+  .slide-head{gap:12px;padding:13px 16px;margin-bottom:14px;align-items:flex-start}
+  .slide-num{font-size:15px}
+  .slide-topic{flex:1;font-size:15px;align-self:center;overflow-wrap:anywhere}
+  .q{padding:clamp(17px,2.35vw,26px);margin-bottom:14px;border-radius:16px;
+    box-shadow:0 3px 9px rgba(22,32,42,.025);container-type:inline-size}
+  .q-head{gap:12px}
+  .q-num{font-size:14px;padding:3px 8px;margin-top:2px}
+  .q-text{font-size:calc(20px * var(--q-scale));line-height:1.45}
+  .opts{direction:ltr;gap:9px;margin-top:16px}
+  .opt{min-height:56px;gap:11px;font-size:calc(18px * var(--q-scale));line-height:1.42;padding:12px 13px}
+  .opt .lt{width:calc(28px * var(--q-scale));height:calc(28px * var(--q-scale));font-size:calc(14px * var(--q-scale))}
+  .opt .tx{padding-block:1px;max-inline-size:none}
+  .opt .mk{font-size:19px;width:20px;margin-top:0;margin-inline-start:auto}
+  .q.done .opt.dim{opacity:.86}
+  .expl{margin-top:14px;padding:12px 14px;border-radius:10px}
+  .expl-lbl{font-size:calc(14px * var(--q-scale));margin-bottom:4px}
+  .expl-tx{font-size:calc(17px * var(--q-scale));line-height:1.55;overflow-wrap:anywhere}
+  .sbar{padding:15px 17px}
+  .sbar .ln{gap:8px}
+  .sbar .lbl,.sbar .val,.sbar .pending,.sbar .wrongs{font-size:15px}
+  #final{padding:clamp(20px,2.75vw,30px)}
+  #final h2{font-size:24px}
+  #final .sub{font-size:15px}
+  .bigscore .num{font-size:46px}
+  .bigscore .of,.bigscore .pct,.sumstats .chip,.btn,.wronglist h3,.wgroup .wt,.witem,.empty,textarea#report,.modebar{font-size:15px}
+  .btn{min-height:50px}
+  .wgroup .wt span,.witem .wl2,.witem .mi,.witem .mc{font-size:14px;overflow-wrap:anywhere}
+  .witem{min-height:54px;padding:9px 11px}
+  .modebar button{min-height:44px;font-size:14px}
+}
+@media screen and (min-width:1000px){
+  .tb-inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;column-gap:12px;align-items:center}
+  .tb-row{display:contents}
+  .tb-title{grid-column:1;grid-row:1}
+  .tb-stats{grid-column:2;grid-row:1;margin-top:0}
+  #btnTablet{grid-column:3;grid-row:1}
+  #btnReset{grid-column:4;grid-row:1}
+  #btnCollapse{grid-column:5;grid-row:1;margin-inline-start:0}
+  .progress,.current-topic,.warn{grid-column:1/-1}
+}
+@container (min-width:570px){
+  .q[data-short] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .q[data-short] .opt{height:100%}
+}
+@media (min-width:768px) and (max-height:520px){
+  .topbar{padding-block-end:7px}
+  .tb-row .iconbtn{min-height:44px}
+  .tb-stats,.progress,.current-topic{margin-top:5px}
+  .quiz-layout{padding-block-start:12px}
+  .tablet-nav-head{padding-block:3px}
+}
+
+/* ---- reading tools: fullscreen + text zoom ---- */
+:root{--q-scale:1}
+.tb-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.toolbtn{flex:0 0 auto;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  font-size:12.5px;font-weight:700;line-height:1.15;padding:0 10px;color:var(--accent-2);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.toolbtn:active{background:var(--accent-soft)}
+.toolbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:#bfdcd4;color:var(--accent-2)}
+.toolbtn[disabled]{opacity:.4}
+.toolbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.fs-ico{display:inline-flex;align-items:center}
+.fs-ico svg{display:block}
+.fs-ico .fs-out{display:none}
+body.fs-on .fs-ico .fs-in{display:none}
+body.fs-on .fs-ico .fs-out{display:inline}
+.zoomgrp{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface);overflow:hidden}
+.zoomgrp .toolbtn{border:0;border-radius:0;min-width:42px;padding:0 9px}
+.zoomgrp .toolbtn+.toolbtn{border-inline-start:1px solid var(--line)}
+.toolbtn.zval{min-width:58px;color:var(--accent);font-variant-numeric:tabular-nums;font-size:12.5px}
+/* big text: one option per row so nothing gets squeezed or clipped */
+body.zoom-wide .q[data-short] .opts{grid-template-columns:minmax(0,1fr)}
+html:fullscreen,html:-webkit-full-screen{background:var(--bg)}
+body.fs-on .topbar{box-shadow:none}
+@media screen and (min-width:768px){
+  .tb-tools{gap:8px;margin-top:9px}
+  .toolbtn{min-height:46px;font-size:14px;padding:0 13px}
+  .zoomgrp .toolbtn{min-width:48px;padding:0 11px}
+  .toolbtn.zval{min-width:66px;font-size:14px}
+}
+@media screen and (min-width:1000px){
+  .tb-tools{grid-column:1/-1;grid-row:2}
+}
+@media print{.tb-tools{display:none}}
+
+/* ---- hide the top bar ---- */
+.tb-mini{display:none;align-items:center;gap:10px;padding:1px 0;justify-content:flex-end}
+.tb-mini .mini-txt{font-size:12.5px;font-weight:700;color:var(--muted)}
+#btnCollapse{margin-inline-start:auto}
+.topbar.collapsed .tb-row,
+.topbar.collapsed .tb-tools,
+.topbar.collapsed .tb-stats,
+.topbar.collapsed .progress,
+.topbar.collapsed .current-topic,
+.topbar.collapsed .warn{display:none}
+.topbar.collapsed .tb-mini{display:flex}
+@media screen and (min-width:1000px){.tb-tools+.tb-tools{grid-row:3}}
+
+/* ---- print doc (answers edition): hidden on screen, shown only when printing ---- */
+#printDoc{display:none}
+.pdf-lbl-sm{display:none}
+@media (max-width:520px){
+  .pdf-lbl{display:none}
+  .pdf-lbl-sm{display:inline}
+}
+.topbar.collapsed .tb-inner{padding-block:5px}
+</style>
+<style media="print">
+/* dedicated print stylesheet — coloured edition, same palette as the app */
+@page{size:A4;margin:11mm 10mm}
+html,body{background:#fff!important;font-size:10pt;line-height:1.4;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+header.topbar,.quiz-layout,.modebar,.sheet,.veil,#toast,.btnrow,.tb-timer,.tm-hint{display:none!important}
+#printDoc{display:block!important}
+#printDoc *{box-shadow:none!important;text-shadow:none!important;background-image:none!important;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-head{border-bottom:2pt solid #0f6b5c;padding-bottom:3pt;margin:0 0 8pt}
+.p-head h1{margin:0;font-size:14pt;line-height:1.25;color:#0f6b5c}
+.p-sub{margin:2pt 0 0;font-size:8.5pt;color:#5a6a78}
+.p-q{border:0.7pt solid #cfe0da;border-radius:4pt;padding:5pt 7pt;margin:0 0 4pt;
+  background:#fff;break-inside:avoid;page-break-inside:avoid;break-inside:avoid-page}
+.p-qh{display:flex;gap:5pt;align-items:baseline;direction:ltr;text-align:left}
+.p-n{flex:0 0 auto;font-weight:700;font-size:9pt;border:0.7pt solid #0f6b5c;background:#e6f2ef;
+  color:#0a4f44;border-radius:3pt;padding:0 4pt}
+.p-stem{flex:1 1 auto;font-weight:700;font-size:10.2pt;line-height:1.35;color:#16202a;overflow-wrap:break-word}
+.p-opts{list-style:none;margin:3pt 0 0;padding:0;display:block}
+.p-opt{display:flex;gap:5pt;align-items:baseline;direction:ltr;text-align:left;
+  border:0.5pt solid #d7dee4;border-radius:3pt;padding:1.8pt 5pt;font-size:9.2pt;
+  line-height:1.3;margin-bottom:1.1pt;background:#fff;color:#16202a}
+.p-opt.right{border:1.2pt solid #136c42;background:#e9f7ee;color:#0d5030;font-weight:700}
+.p-opt.wrong{border:1.2pt solid #b3261e;background:#fdecea;color:#6b1a15;font-weight:700}
+.p-opt.wrong .p-mark{color:#b3261e}
+.p-lt{flex:0 0 auto;font-weight:700;min-width:10pt;text-align:center}
+.p-tx{flex:1 1 auto;overflow-wrap:break-word}
+.p-mark{flex:0 0 auto;font-weight:700;font-size:8pt;color:#136c42;direction:rtl;white-space:nowrap}
+.p-expl{margin-top:2.5pt;background:#f3f8f6;border-inline-end:2.5pt solid #0f6b5c;
+  padding:2.5pt 6pt;direction:rtl;text-align:right;font-size:8.6pt;line-height:1.35;border-radius:2pt}
+.p-expl-lbl{font-weight:700;color:#0a4f44}
+.p-expl-tx{display:block;direction:ltr;text-align:left;margin-top:0.5pt;color:#16202a}
+.p-ref{margin-top:2pt;border-top:0.4pt dotted #b9c6ce;padding-top:1pt;font-size:7.8pt;
+  direction:rtl;text-align:right;line-height:1.3;color:#5a6a78}
+.p-ref .p-ref-topic{direction:ltr;unicode-bidi:isolate}
+
+.expl-tx,.p-expl-tx{direction:rtl;text-align:right}
+.why{margin-top:2pt}.why-h{font-weight:700;color:#b3261e}.why-i{margin-top:1.5pt}
+.why-o{direction:ltr;text-align:left;color:#5a6a78}.why-r{direction:rtl;text-align:right}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="tb-inner">
+  <div class="tb-mini" id="tbMini">
+    <button class="iconbtn" id="btnExpand" type="button" aria-expanded="true" aria-controls="tbTools" aria-label="إظهار الشريط العلوي" title="إظهار الشريط العلوي">⌄</button>
+    <span class="mini-txt" id="miniStats">مجاب 0 من __TOTAL__ · 0%</span>
+  </div>
+  <div class="tb-row">
+    <div class="tb-title">__SHORT__<span id="whereNow"></span></div>
+    <button class="iconbtn" id="btnJump" aria-haspopup="dialog">☰ الشرائح</button>
+    <button class="iconbtn tablet-only" id="btnTablet" aria-controls="tabletNav" aria-expanded="false">☰ الشرائح</button>
+    <button class="iconbtn" id="btnReset">↺ ابدأ من جديد</button>
+    <button class="iconbtn" id="btnCollapse" type="button" aria-expanded="true" aria-controls="tbTools" aria-label="إخفاء الشريط العلوي" title="إخفاء الشريط العلوي">⌃</button>
+  </div>
+  <div class="tb-tools" id="tbTools">
+    <button class="toolbtn" id="btnFs" type="button" aria-pressed="false">
+      <span class="fs-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/><path class="fs-out" d="M6 2.5V6H2.5M10 2.5V6h3.5M10 13.5V10h3.5M6 13.5V10H2.5"/></svg></span><span id="fsLbl">شاشة كاملة</span>
+    </button>
+    <div class="zoomgrp" role="group" aria-label="حجم خط السؤال">
+      <button class="toolbtn" id="btnZoomOut" type="button" aria-label="تصغير خط السؤال">أ−</button>
+      <button class="toolbtn zval" id="btnZoomReset" type="button" aria-label="حجم الخط الحالي">100%</button>
+      <button class="toolbtn" id="btnZoomIn" type="button" aria-label="تكبير خط السؤال">أ+</button>
+    </div>
+    <button class="toolbtn" id="btnTheme" type="button" aria-pressed="false" title="الوضع الداكن" aria-label="تبديل الوضع الداكن"><span class="thm-ico" aria-hidden="true">☾</span></button>
+    <button class="toolbtn" id="btnPdf" type="button" title="اطبع كل الأسئلة مع الإجابات (PDF)" aria-label="اطبع كل الأسئلة مع الإجابات PDF"><span aria-hidden="true">🖨</span><span class="pdf-lbl"> PDF مع الإجابات</span><span class="pdf-lbl-sm">PDF</span></button>
+  </div>
+  <div class="tb-tools">
+    <button class="toolbtn" type="button" data-act="wrong">✗ الأخطاء مجمعة</button>
+    <button class="toolbtn" type="button" data-act="pdf-mine">🖨 احفظ بحلّي</button>
+  </div>
+  <div class="tb-stats">
+    <span class="chip" id="chipAns">مجاب 0 من __TOTAL__</span>
+    <span class="chip ok" id="chipOk">✓ 0 صحيح</span>
+    <span class="chip no" id="chipNo">✗ 0 غلط</span>
+    <span class="chip go" id="chipPct">0%</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="current-topic tablet-only" id="currentTopic" lang="en" dir="ltr"></div>
+  <p class="warn hide" id="warnSession">المتصفح مش مسموح له يحفظ هنا، فإجاباتك محفوظة لهذه الجلسة فقط. متقفلش الصفحة قبل ما تخلص.</p>
+ </div>
+</header>
+
+<div class="quiz-layout">
+<aside class="tablet-nav tablet-only" id="tabletNav" aria-labelledby="tabletNavTitle">
+  <div class="tablet-nav-head"><h2 id="tabletNavTitle">الشرائح</h2><button id="tabletClose" type="button" aria-label="إخفاء الشرائح">إخفاء</button></div>
+  <nav class="tablet-nav-scroll" id="tabletGrid" aria-label="التنقل بين الشرائح"></nav>
+</aside>
+<main id="main">
+  <div class="modebar hide" id="modebar">
+    <span>وضع المراجعة: بتعيد الأسئلة الغلط بس (<b id="modeCount">0</b>)</span>
+    <button id="btnExitMode">رجوع لكل الأسئلة</button>
+  </div>
+  <div id="slides"></div>
+
+  <section id="final">
+    <h2>النتيجة النهائية</h2>
+    <div class="sub" id="fTotalLine">من إجمالي __TOTAL__ سؤال</div>
+    <div class="bigscore">
+      <span class="num" id="fScore">0</span>
+      <span class="of">من __TOTAL__</span>
+      <span class="pct" id="fPct">0%</span>
+    </div>
+    <div class="sub" id="fPctNote" style="margin:-4px 0 0"></div>
+    <div class="sumstats">
+      <span class="chip" id="fAns">0 مجاب</span>
+      <span class="chip ok" id="fOk">✓ 0 صحيح</span>
+      <span class="chip no" id="fNo">✗ 0 غلط</span>
+      <span class="chip" id="fLeft">0 متبقي</span>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="btnRetryWrong" disabled>أعد الأسئلة الغلط فقط</button>
+      <button class="btn ghost" data-act="wrong">اعرض الأخطاء مجمعة</button>
+      <button class="btn ghost" id="btnPdf2">PDF مع الإجابات</button>
+      <button class="btn ghost" data-act="pdf-mine">PDF بحلّي (كل الأسئلة)</button>
+      <button class="btn ghost" data-act="pdf-wrong">PDF الأخطاء فقط</button>
+      <button class="btn ghost" id="btnCopy">انسخ نتيجتك</button>
+      <button class="btn ghost" id="btnTop">لأول الصفحة</button>
+    </div>
+    <textarea id="report" class="hide" readonly dir="rtl" aria-label="تقرير النتيجة"></textarea>
+    <div class="wronglist">
+      <h3>الأسئلة الغلط</h3>
+      <div id="wrongList"><p class="empty">لسه مفيش إجابات.</p></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<section id="printDoc" aria-hidden="true" lang="ar" dir="rtl"></section>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="اختر شريحة">
+  <div class="sheet-h"><b>روح لشريحة</b><button id="sheetClose">قفل</button></div>
+  <div class="grid" id="jumpGrid"></div>
+</div>
+<div id="toast" aria-live="polite"><div></div></div>
+<script>window.QUIZ_DATA=__QUIZ_DATA__;</script>
+<script>
+(function(){
+"use strict";
+var DATA = window.QUIZ_DATA;
+var LS_KEY = "__KEY__.v1";
+var slides = DATA.slides;
+var TOTAL = 0, i, j;
+for (i=0;i<slides.length;i++) TOTAL += slides[i].questions.length;
+
+var answers = {};
+var storageOK = true;
+var mode = "all";
+var reviewIds = [];
+var slideEls = {};
+var tabletView = window.matchMedia("screen and (min-width:768px)");
+var TABLET_KEY = "nonInsulinQuiz.tabletNav.v1";
+var tabletOpen = true;
+var tabletCurrent = 0;
+var ZOOM_KEY = "nonInsulinQuiz.zoom.v1";
+var ZOOM_STEPS = [0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8];
+var zoomIdx = 1;
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+/* Arabic text with English inside: each English run is isolated so it cannot reorder the sentence */
+function mix(s){
+  return String(s).split(/([A-Za-z\u00b5\u03bc0-9<>\u2264\u2265](?:[ .,;:'\u2019\/%+<>=\u2264\u2265\u2013-]*(?:[A-Za-z\u00b5\u03bc0-9%+]|\([A-Za-z\u00b5\u03bc0-9 .,\/%+<>=-]*\)))*)/).map(function(p,i){
+    return i % 2 ? '<bdi dir="ltr">' + esc(p) + '</bdi>' : esc(p);
+  }).join("");
+}
+/* one block per excluded option: the English option on its own line, the Arabic reason under it */
+function whyHtml(q){
+  if (!q.why) return "";
+  return '<div class="why"><div class="why-h">ليه باقي الاختيارات غلط؟</div>' + Object.keys(q.options).filter(function(L){ return q.why[L]; }).map(function(L){
+    return '<div class="why-i"><div class="why-o" dir="ltr"><b>' + L + '.</b> ' + esc(q.options[L]) + '</div><div class="why-r" dir="rtl">' + mix(q.why[L]) + '</div></div>';
+  }).join("") + '</div>';
+}
+function byId(id){ return document.getElementById(id); }
+function toast(msg){
+  var t = byId("toast");
+  t.firstChild.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+
+/* ---------------- storage (fail-safe) ---------------- */
+function probeStorage(){
+  try{
+    var k = LS_KEY + ".probe";
+    window.localStorage.setItem(k,"1");
+    var v = window.localStorage.getItem(k);
+    window.localStorage.removeItem(k);
+    return v === "1";
+  }catch(e){ return false; }
+}
+function showSessionWarn(){
+  var w = byId("warnSession");
+  if (w) w.classList.remove("hide");
+}
+function loadState(){
+  storageOK = probeStorage();
+  if (!storageOK){ showSessionWarn(); return; }
+  try{
+    var raw = window.localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && o.answers && typeof o.answers === "object"){
+      var valid = {};
+      slides.forEach(function(s){ s.questions.forEach(function(q){ valid[s.num+"-"+q.n] = q.options; }); });
+      for (var k in o.answers){
+        if (Object.prototype.hasOwnProperty.call(o.answers,k)){
+          var v = o.answers[k];
+          if (typeof v === "string" && valid[k] && Object.prototype.hasOwnProperty.call(valid[k], v)) answers[k] = v;
+        }
+      }
+    }
+  }catch(e){ /* corrupt or blocked: start clean, keep working */ }
+}
+function saveState(){
+  if (!storageOK) return;
+  try{
+    window.localStorage.setItem(LS_KEY, JSON.stringify({v:1, answers:answers, at:Date.now()}));
+  }catch(e){
+    storageOK = false;
+    showSessionWarn();
+    toast("مش قادر أحفظ. النتايج هتفضل للجلسة دي بس.");
+  }
+}
+
+/* ---------------- reading prefs (text zoom) ---------------- */
+function loadPrefs(){
+  if (!storageOK) return;
+  try{
+    var raw = window.localStorage.getItem(ZOOM_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && typeof o.zoom === "number" && isFinite(o.zoom)){
+      var best = 1, bestD = 1e9;
+      for (var k=0;k<ZOOM_STEPS.length;k++){
+        var d = Math.abs(ZOOM_STEPS[k] - o.zoom);
+        if (d < bestD){ bestD = d; best = k; }
+      }
+      zoomIdx = best;
+    }
+  }catch(e){ /* corrupt or blocked: keep the default and keep working */ }
+}
+function savePrefs(){
+  if (!storageOK) return;
+  try{
+    window.localStorage.setItem(ZOOM_KEY, JSON.stringify({v:1, zoom:ZOOM_STEPS[zoomIdx]}));
+  }catch(e){ /* zoom is cosmetic: never break the quiz over it */ }
+}
+function applyZoom(){
+  var sc = ZOOM_STEPS[zoomIdx];
+  document.documentElement.style.setProperty("--q-scale", String(sc));
+  var pct = Math.round(sc*100) + "%";
+  var z = byId("btnZoomReset");
+  if (z){
+    z.textContent = pct;
+    z.setAttribute("aria-label", "حجم الخط " + pct + "، اضغط لإرجاعه إلى 100%");
+  }
+  byId("btnZoomOut").disabled = (zoomIdx === 0);
+  byId("btnZoomIn").disabled = (zoomIdx === ZOOM_STEPS.length - 1);
+  document.body.classList.toggle("zoom-wide", sc >= 1.4);
+}
+function setZoom(idx, quiet){
+  var next = idx;
+  if (next < 0) next = 0;
+  if (next > ZOOM_STEPS.length - 1) next = ZOOM_STEPS.length - 1;
+  if (next === zoomIdx && !quiet) return;
+  zoomIdx = next;
+  applyZoom();
+  savePrefs();
+  if (!quiet) toast("حجم الخط " + Math.round(ZOOM_STEPS[zoomIdx]*100) + "%");
+}
+
+/* ---------------- fullscreen ---------------- */
+function fsSupported(){
+  var el = document.documentElement;
+  return !!(el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen);
+}
+function fsCurrent(){
+  return document.fullscreenElement || document.webkitFullscreenElement ||
+         document.mozFullScreenElement || document.msFullscreenElement || null;
+}
+function hideFsButton(){
+  var b = byId("btnFs");
+  if (b) b.classList.add("hide");
+}
+function setFsUI(on){
+  var b = byId("btnFs");
+  if (!b) return;
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  byId("fsLbl").textContent = on ? "خروج من الشاشة كاملة" : "شاشة كاملة";
+  b.setAttribute("aria-label", on ? "خروج من الشاشة كاملة" : "شاشة كاملة");
+  document.body.classList.toggle("fs-on", !!on);
+  if (tabletView.matches){ tabletHeaderHeight(); }
+  onScroll();
+}
+function toggleFs(){
+  if (fsCurrent()){
+    var ex = document.exitFullscreen || document.webkitExitFullscreen ||
+             document.mozCancelFullScreen || document.msExitFullscreen;
+    if (!ex){ hideFsButton(); return; }
+    try{
+      var pe = ex.call(document);
+      if (pe && typeof pe.catch === "function") pe.catch(function(){ hideFsButton(); });
+    }catch(e){ hideFsButton(); }
+    return;
+  }
+  var el = document.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen ||
+            el.mozRequestFullScreen || el.msRequestFullscreen;
+  if (!req){ hideFsButton(); toast("الشاشة الكاملة مش متاحة في المتصفح ده."); return; }
+  try{
+    var p = req.call(el);
+    if (p && typeof p.then === "function"){
+      p.then(null, function(){ hideFsButton(); toast("المتصفح رفض وضع الشاشة الكاملة."); });
+    }
+  }catch(e){
+    hideFsButton();
+    toast("المتصفح رفض وضع الشاشة الكاملة.");
+  }
+}
+function initFs(){
+  var b = byId("btnFs");
+  if (!b) return;
+  if (!fsSupported() || document.fullscreenEnabled === false){ hideFsButton(); return; }
+  b.addEventListener("click", toggleFs);
+  var sync = function(){ setFsUI(!!fsCurrent()); };
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+  document.addEventListener("mozfullscreenchange", sync);
+  document.addEventListener("MSFullscreenChange", sync);
+  setFsUI(!!fsCurrent());
+}
+
+/* ---------------- counts ---------------- */
+function answeredCount(){
+  var n=0; for (var k in answers) if (answers[k]) n++; return n;
+}
+function okCount(){
+  var n=0;
+  for (i=0;i<slides.length;i++){
+    var s=slides[i];
+    for (j=0;j<s.questions.length;j++){
+      var q=s.questions[j], a=answers[s.num+"-"+q.n];
+      if (a && a===q.answer) n++;
+    }
+  }
+  return n;
+}
+function wrongList(){
+  var out=[];
+  for (i=0;i<slides.length;i++){
+    var s=slides[i];
+    for (j=0;j<s.questions.length;j++){
+      var q=s.questions[j], a=answers[s.num+"-"+q.n];
+      if (a && a!==q.answer) out.push({slide:s.num, n:q.n, chosen:a, right:q.answer});
+    }
+  }
+  return out;
+}
+var slidesByNum = {};
+for (i=0;i<slides.length;i++) slidesByNum[slides[i].num] = slides[i];
+
+/* ---------------- render ---------------- */
+function render(){
+  var host = byId("slides");
+  var h = [];
+  for (i=0;i<slides.length;i++){
+    var s = slides[i];
+    h.push('<section class="slide" id="sl-'+s.num+'" data-slide="'+s.num+'">');
+    h.push('<div class="slide-head"><div class="slide-num">شريحة '+s.num+'</div><div class="slide-topic">'+esc(s.topic)+'</div></div>');
+    for (j=0;j<s.questions.length;j++){
+      var q = s.questions[j], qid = s.num+"-"+q.n;
+      var ks = Object.keys(q.options);
+      var short = ks.every(function(l){ return q.options[l].length <= 48; });
+      h.push('<article class="q" id="q-'+qid+'" data-qid="'+qid+'" data-slide="'+s.num+'" data-num="'+q.n+'" data-ans="'+q.answer+'"'+(short ? ' data-short' : '')+'>');
+      h.push('<div class="q-head"><span class="q-num">Q'+q.n+'</span><div class="q-text">'+esc(q.text)+'</div></div>');
+      h.push('<ul class="opts">');
+      var letters = ks;
+      for (var k=0;k<letters.length;k++){
+        var L = letters[k];
+        h.push('<li><button class="opt" type="button" data-letter="'+L+'">'
+          + '<span class="lt">'+L+'</span><span class="tx" dir="ltr">'+esc(q.options[L])+'</span><span class="mk"></span></button></li>');
+      }
+      h.push('</ul>');
+      h.push('<div class="expl hide"><div class="expl-lbl">الشرح</div><div class="expl-tx" dir="rtl">'+mix(q.expl)+'</div>'+whyHtml(q)+'</div>');
+      h.push('</article>');
+    }
+    h.push('<div class="sbar" id="bar-'+s.num+'">'
+      + '<div class="ln"><span class="lbl">نتيجة الشريحة</span>'
+      + '<span class="val ok" data-r="ok">✓ 0 صحيح</span>'
+      + '<span class="val no" data-r="no">✗ 0 غلط</span></div>'
+      + '<div class="pending" data-r="left">'+s.questions.length+' متبقي</div>'
+      + '<div class="wrongs" data-r="wrongs"></div></div>');
+    h.push('</section>');
+  }
+  host.innerHTML = h.join("");
+}
+
+/* ---------------- painting one question ---------------- */
+function paint(qEl, chosen){
+  var correct = qEl.dataset.ans;
+  qEl.classList.add("done");
+  var opts = qEl.querySelectorAll(".opt");
+  for (var k=0;k<opts.length;k++){
+    var b = opts[k], L = b.dataset.letter, mk = b.querySelector(".mk");
+    b.classList.remove("right","wrong","dim");
+    mk.textContent = "";
+    if (L === correct){ b.classList.add("right"); mk.textContent = "✓"; }
+    else if (L === chosen){ b.classList.add("wrong"); mk.textContent = "✗"; }
+    else b.classList.add("dim");
+    b.setAttribute("aria-disabled","true");
+  }
+  qEl.querySelector(".expl").classList.remove("hide");
+}
+function unpaint(qEl){
+  qEl.classList.remove("done");
+  var opts = qEl.querySelectorAll(".opt");
+  for (var k=0;k<opts.length;k++){
+    var b = opts[k];
+    b.classList.remove("right","wrong","dim");
+    b.querySelector(".mk").textContent = "";
+    b.removeAttribute("aria-disabled");
+  }
+  qEl.querySelector(".expl").classList.add("hide");
+}
+
+/* ---------------- slide bar ---------------- */
+function updateSlideBar(sn){
+  var s = slidesByNum[sn];
+  if (!s) return;
+  var el = byId("bar-"+sn);
+  if (!el) return;
+  var ok = 0, ans = 0, wrongs = [];
+  for (var k=0;k<s.questions.length;k++){
+    var q = s.questions[k], a = answers[sn+"-"+q.n];
+    if (a){ ans++; if (a === q.answer) ok++; else wrongs.push(q.n); }
+  }
+  el.querySelector('[data-r="ok"]').textContent = "✓ " + ok + " صحيح";
+  el.querySelector('[data-r="no"]').textContent = "✗ " + (ans-ok) + " غلط";
+  var left = s.questions.length - ans;
+  el.querySelector('[data-r="left"]').textContent = left ? (left + " متبقي") : "خلصت الشريحة";
+  var w = el.querySelector('[data-r="wrongs"]');
+  if (wrongs.length){
+    w.innerHTML = '<b>غلط:</b> <span dir="ltr">' + wrongs.map(function(n){ return "Q"+n; }).join("، ") + '</span>';
+  } else if (ans === s.questions.length){
+    w.innerHTML = "كل إجابات الشريحة صح ✓";
+  } else {
+    w.innerHTML = "";
+  }
+  el.classList.toggle("full", ans === s.questions.length && s.questions.length > 0);
+}
+
+/* ---------------- header ---------------- */
+function updateHeader(){
+  var ans = answeredCount(), ok = okCount(), no = ans - ok;
+  byId("chipAns").textContent = "مجاب " + ans + " من " + TOTAL;
+  byId("chipOk").textContent = "✓ " + ok + " صحيح";
+  byId("chipNo").textContent = "✗ " + no + " غلط";
+  byId("chipPct").textContent = (ans ? Math.round(ok/ans*100) : 0) + "%";
+  byId("progBar").style.width = (ans/TOTAL*100).toFixed(1) + "%";
+  var mini = byId("miniStats");
+  if (mini) mini.innerHTML = "مجاب " + ans + " من " + TOTAL + ' · <span dir="ltr">' + (ans ? Math.round(ok/ans*100) : 0) + "%</span>";
+}
+/* ---------------- final summary ---------------- */
+function updateFinal(){
+  var ans = answeredCount(), ok = okCount(), no = ans - ok;
+  byId("fScore").textContent = ok;
+  byId("fPct").textContent = Math.round(ok/TOTAL*100) + "%";
+  byId("fAns").textContent = ans + " مجاب";
+  byId("fOk").textContent = "✓ " + ok + " صحيح";
+  byId("fNo").textContent = "✗ " + no + " غلط";
+  var tl = byId("fTotalLine");
+  if (tl) tl.textContent = "من إجمالي " + TOTAL + " سؤال";
+  byId("fLeft").textContent = (TOTAL-ans) + " متبقي";
+  byId("fPctNote").textContent = ans ? ("من اللي جاوبته: " + Math.round(ok/ans*100) + "%") : "";
+  var rw = byId("btnRetryWrong");
+  rw.disabled = no === 0;
+  rw.textContent = no ? ("أعد الأسئلة الغلط فقط (" + no + ")") : "مفيش أسئلة غلط";
+
+  var host = byId("wrongList");
+  var wl = wrongList();
+  if (!wl.length){
+    host.innerHTML = '<p class="empty">' + (ans ? "مفيش ولا سؤال غلط. تمام." : "لسه مفيش إجابات.") + '</p>';
+    return;
+  }
+  var h = [], cur = null, cnt = 0;
+  for (var k=0;k<wl.length;k++){
+    var w = wl[k];
+    if (w.slide !== cur){
+      if (cur !== null) h.push('</div>');
+      cur = w.slide; cnt = 0;
+      h.push('<div class="wgroup"><div class="wt">شريحة '+w.slide+' <span dir="ltr">'+esc(slidesByNum[w.slide].topic)+'</span></div>');
+    }
+    cnt++;
+    var qq = slidesByNum[w.slide].questions.filter(function(x){ return x.n === w.n; })[0];
+    h.push('<button class="witem" type="button" data-goto="'+w.slide+'-'+w.n+'">'
+      + '<span class="wl1"><span class="qn">Q'+w.n+'</span> — <span class="mi">اخترت '+w.chosen+'</span> / <span class="mc">الصحيح '+w.right+'</span></span>'
+      + '<span class="wl2" dir="ltr">'+esc(qq ? qq.text : "")+'</span></button>');
+  }
+  h.push('</div>');
+  host.innerHTML = h.join("");
+}
+
+/* ---------------- report text + copy ---------------- */
+function buildReport(){
+  var ans = answeredCount(), ok = okCount(), no = ans - ok;
+  var lines = [];
+  lines.push("__TITLE__");
+  lines.push("النتيجة: " + ok + " من " + TOTAL + "  (" + Math.round(ok/TOTAL*100) + "%)");
+  lines.push("صحيح: " + ok + " | غلط: " + no + " | مش مجاوب: " + (TOTAL-ans));
+  lines.push("");
+  var wl = wrongList();
+  if (!wl.length){
+    lines.push("مفيش أسئلة غلط.");
+  } else {
+    lines.push("الأسئلة الغلط:");
+    var cur = null;
+    for (var k=0;k<wl.length;k++){
+      var w = wl[k];
+      if (w.slide !== cur){
+        cur = w.slide;
+        lines.push("");
+        lines.push("شريحة " + w.slide + " — " + slidesByNum[w.slide].topic);
+      }
+      lines.push("  Q" + w.n + " — اخترت " + w.chosen + "، الصحيح " + w.right);
+    }
+  }
+  return lines.join("\n");
+}
+function copyReport(){
+  var txt = buildReport();
+  var ta = byId("report");
+  ta.value = txt;
+  ta.classList.remove("hide");
+  var done = function(){ toast("تم النسخ ✓"); };
+  var manual = function(){ try{ ta.focus(); ta.select(); }catch(e){} toast("انسخ النص من الصندوق تحت"); };
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, manual);
+    } else {
+      manual();
+      try{ if (document.execCommand("copy")) done(); }catch(e){}
+    }
+  }catch(e){ manual(); }
+}
+/* ---------------- jump menu ---------------- */
+function buildJump(){
+  var h = [], tablet = [];
+  for (i=0;i<slides.length;i++){
+    var s = slides[i];
+    h.push('<button class="gbtn" type="button" data-jump="'+s.num+'" id="jb-'+s.num+'">شريحة '+s.num+'<small data-j="'+s.num+'">'+s.questions.length+' سؤال</small></button>');
+    tablet.push('<button class="side-jump" type="button" data-jump="'+s.num+'" id="tj-'+s.num+'"><span>شريحة '+s.num+'</span>'
+      + '<small dir="ltr"></small><span class="side-meter" aria-hidden="true"><i></i></span></button>');
+  }
+  byId("jumpGrid").innerHTML = h.join("");
+  byId("tabletGrid").innerHTML = tablet.join("");
+}
+function updateJumpGrid(){
+  for (i=0;i<slides.length;i++){
+    var s = slides[i], n = 0;
+    for (j=0;j<s.questions.length;j++) if (answers[s.num+"-"+s.questions[j].n]) n++;
+    var b = byId("jb-"+s.num);
+    if (!b) continue;
+    b.classList.toggle("done", n === s.questions.length && n > 0);
+    b.classList.toggle("part", n > 0 && n < s.questions.length);
+    var sm = b.querySelector("small");
+    sm.textContent = n ? (n + "/" + s.questions.length) : (s.questions.length + " سؤال");
+    var side = byId("tj-"+s.num);
+    side.classList.toggle("done", n === s.questions.length && n > 0);
+    side.classList.toggle("part", n > 0 && n < s.questions.length);
+    side.querySelector("small").textContent = n + "/" + s.questions.length;
+    side.querySelector("i").style.width = 100*n/s.questions.length + "%";
+    side.setAttribute("aria-label", "شريحة " + s.num + "، مجاب " + n + " من " + s.questions.length);
+    side.classList.toggle("hide", mode !== "all" && !reviewIds.some(function(id){ return id.split("-")[0] === String(s.num); }));
+  }
+}
+function openSheet(){ byId("veil").classList.add("on"); byId("sheet").classList.add("on"); }
+function closeSheet(){ byId("veil").classList.remove("on"); byId("sheet").classList.remove("on"); }
+function gotoSlide(sn){
+  closeSheet();
+  var el = byId("sl-"+sn);
+  if (!el) return;
+  el.scrollIntoView({block:"start"});
+}
+
+/* ---------------- tablet navigation ---------------- */
+function setTabletOpen(open, remember){
+  tabletOpen = open;
+  var active = tabletView.matches && open;
+  document.body.classList.toggle("tablet-nav-open", active);
+  byId("btnTablet").setAttribute("aria-expanded", active ? "true" : "false");
+  if (remember && storageOK){
+    try{ window.localStorage.setItem(TABLET_KEY, open ? "open" : "closed"); }catch(e){}
+  }
+  if (active) keepTabletCurrentInView();
+}
+function keepTabletCurrentInView(){
+  var b = byId("tj-"+tabletCurrent), list = byId("tabletGrid");
+  if (!b || !tabletOpen || !tabletView.matches || b.classList.contains("hide")) return;
+  var br = b.getBoundingClientRect(), lr = list.getBoundingClientRect();
+  if (br.top < lr.top + 8) list.scrollTop += br.top-lr.top-8;
+  else if (br.bottom > lr.bottom - 8) list.scrollTop += br.bottom-lr.bottom+8;
+}
+function tabletHeaderHeight(){
+  var h = Math.ceil(document.querySelector(".topbar").getBoundingClientRect().height);
+  document.documentElement.style.setProperty("--quiz-header", h+"px");
+}
+function syncTabletView(){
+  if (tabletView.matches){
+    closeSheet();
+    var previous = byId("tj-"+tabletCurrent);
+    if (previous) previous.removeAttribute("aria-current");
+    tabletCurrent = 0;
+  }
+  else lastSlide = 0;
+  setTabletOpen(tabletOpen, false);
+  tabletHeaderHeight();
+  onScroll();
+}
+function initTablet(){
+  if (storageOK){
+    try{ tabletOpen = window.localStorage.getItem(TABLET_KEY) !== "closed"; }catch(e){}
+  }
+  if (tabletView.addEventListener) tabletView.addEventListener("change", syncTabletView);
+  else if (tabletView.addListener) tabletView.addListener(syncTabletView);
+  window.addEventListener("resize", function(){ if (tabletView.matches){ tabletHeaderHeight(); onScroll(); } });
+  if (window.ResizeObserver){
+    new ResizeObserver(function(){ if (tabletView.matches){ tabletHeaderHeight(); onScroll(); } })
+      .observe(document.querySelector(".topbar"));
+  }
+  byId("btnTablet").addEventListener("click", function(){ setTabletOpen(!tabletOpen, true); onScroll(); });
+  byId("tabletClose").addEventListener("click", function(){
+    setTabletOpen(false, true); byId("btnTablet").focus(); onScroll();
+  });
+  byId("tabletGrid").addEventListener("click", function(e){
+    var b = e.target.closest("[data-jump]");
+    if (b){
+      var num = parseInt(b.dataset.jump,10);
+      setTabletTopic(num);
+      tabletHeaderHeight();
+      gotoSlide(num);
+    }
+  });
+  syncTabletView();
+}
+function updateTabletTopic(secs){
+  var edge = document.querySelector(".topbar").getBoundingClientRect().bottom + 28;
+  var current = 0;
+  for (var k=0;k<secs.length;k++){
+    var s = secs[k];
+    if (s.classList.contains("hide")) continue;
+    if (s.getBoundingClientRect().top <= edge || !current) current = parseInt(s.dataset.slide,10);
+    else break;
+  }
+  setTabletTopic(current);
+}
+function setTabletTopic(current){
+  if (!current || current === tabletCurrent) return;
+  var old = byId("tj-"+tabletCurrent);
+  if (old) old.removeAttribute("aria-current");
+  tabletCurrent = current;
+  var info = slidesByNum[current];
+  byId("whereNow").textContent = "شريحة " + current + " — " + info.questions.length + " سؤال";
+  byId("currentTopic").textContent = info.topic;
+  byId("tj-"+current).setAttribute("aria-current","true");
+  keepTabletCurrentInView();
+}
+
+/* ---------------- review mode ---------------- */
+function applyFilter(){
+  var inReview = (mode !== "all");
+  document.body.classList.toggle("review", inReview);
+  var set = {};
+  if (inReview) for (var k=0;k<reviewIds.length;k++) set[reviewIds[k]] = 1;
+  for (i=0;i<slides.length;i++){
+    var s = slides[i], sec = byId("sl-"+s.num), any = false;
+    var qs = sec.querySelectorAll(".q");
+    for (var m=0;m<qs.length;m++){
+      var show = !inReview || set[qs[m].dataset.qid];
+      qs[m].classList.toggle("hide", !show);
+      if (show) any = true;
+    }
+    sec.classList.toggle("hide", !any);
+  }
+}
+function enterReview(){
+  var wl = wrongList();
+  if (!wl.length){ toast("مفيش أسئلة غلط."); return; }
+  reviewIds = [];
+  for (var k=0;k<wl.length;k++){
+    var qid = wl[k].slide + "-" + wl[k].n;
+    reviewIds.push(qid);
+    delete answers[qid];
+    var el = byId("q-"+qid);
+    if (el) unpaint(el);
+  }
+  mode = "review";
+  modeText("وضع الإعادة: بتحل الأسئلة الغلط من جديد");
+  byId("modebar").classList.remove("hide");
+  byId("modeCount").textContent = reviewIds.length;
+  for (i=0;i<slides.length;i++) updateSlideBar(slides[i].num);
+  updateHeader(); updateFinal(); updateJumpGrid(); saveState();
+  applyFilter();
+  window.scrollTo(0,0);
+  toast("بتراجع " + reviewIds.length + " سؤال");
+}
+function modeText(t){ byId("modebar").querySelector("span").firstChild.textContent = t + " ("; }
+/* all wrong questions together, answers and colours kept */
+function showWrong(){
+  var wl = wrongList();
+  if (!wl.length){ toast("مفيش أسئلة غلط."); return; }
+  reviewIds = wl.map(function(w){ return w.slide + "-" + w.n; });
+  mode = "wrong";
+  modeText("مراجعة الأخطاء مجمعة");
+  byId("modeCount").textContent = reviewIds.length;
+  byId("modebar").classList.remove("hide");
+  applyFilter(); updateJumpGrid();
+  window.scrollTo(0,0);
+}
+function exitReview(){
+  mode = "all";
+  reviewIds = [];
+  byId("modebar").classList.add("hide");
+  applyFilter();
+  updateHeader(); updateFinal(); updateJumpGrid();
+  byId("final").scrollIntoView({block:"start"});
+}
+
+/* ---------------- reset ---------------- */
+function resetAll(){
+  var ok = true;
+  try{ ok = window.confirm("تمسح كل الإجابات وتبدأ من الأول؟"); }catch(e){ ok = true; }
+  if (!ok) return;
+  answers = {};
+  try{ if (storageOK) window.localStorage.removeItem(LS_KEY); }catch(e){}
+  var els = document.querySelectorAll(".q");
+  for (var k=0;k<els.length;k++) unpaint(els[k]);
+  mode = "all"; reviewIds = [];
+  byId("modebar").classList.add("hide");
+  applyFilter();
+  for (i=0;i<slides.length;i++) updateSlideBar(slides[i].num);
+  updateHeader(); updateFinal(); updateJumpGrid();
+  var ta = byId("report"); ta.value = ""; ta.classList.add("hide");
+  window.scrollTo(0,0);
+  toast("بدأنا من جديد");
+}
+/* ---------------- picking an answer ---------------- */
+function onPick(btn){
+  var qEl = btn.closest(".q");
+  if (!qEl) return;
+  var qid = qEl.dataset.qid;
+  if (answers[qid]) return;
+  var letter = btn.dataset.letter;
+  answers[qid] = letter;
+  paint(qEl, letter);
+  saveState();
+  var sn = parseInt(qEl.dataset.slide, 10);
+  updateSlideBar(sn);
+  updateHeader();
+  updateFinal();
+  updateJumpGrid();
+}
+
+/* ---------------- scroll spy ---------------- */
+var lastSlide = 0, rafPending = false;
+function onScroll(){
+  if (rafPending) return;
+  rafPending = true;
+  window.requestAnimationFrame(function(){
+    rafPending = false;
+    var secs = document.querySelectorAll(".slide");
+    if (tabletView.matches){ updateTabletTopic(secs); return; }
+    var cur = 0;
+    for (var k=0;k<secs.length;k++){
+      if (secs[k].classList.contains("hide")) continue;
+      var r = secs[k].getBoundingClientRect();
+      if (r.top <= 150) cur = parseInt(secs[k].dataset.slide, 10);
+    }
+    if (cur && cur !== lastSlide){
+      lastSlide = cur;
+      var s = slidesByNum[cur];
+      byId("whereNow").textContent = "شريحة " + cur + (s ? " — " + s.questions.length + " سؤال" : "");
+    }
+  });
+}
+
+/* ---------------- bind + init ---------------- */
+function bind(){
+  byId("slides").addEventListener("click", function(e){
+    var t = e.target;
+    while (t && t !== this && !(t.classList && t.classList.contains("opt"))) t = t.parentNode;
+    if (t && t.classList && t.classList.contains("opt")) onPick(t);
+  });
+  byId("wrongList").addEventListener("click", function(e){
+    var t = e.target;
+    while (t && t !== this && !(t.dataset && t.dataset.goto)) t = t.parentNode;
+    if (t && t.dataset && t.dataset.goto){
+      var el = byId("q-"+t.dataset.goto);
+      if (el){
+        el.scrollIntoView({block:"center"});
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+      }
+    }
+  });
+  byId("jumpGrid").addEventListener("click", function(e){
+    var t = e.target;
+    while (t && t !== this && !(t.dataset && t.dataset.jump)) t = t.parentNode;
+    if (t && t.dataset && t.dataset.jump) gotoSlide(parseInt(t.dataset.jump,10));
+  });
+  byId("btnJump").addEventListener("click", openSheet);
+  byId("sheetClose").addEventListener("click", closeSheet);
+  byId("veil").addEventListener("click", closeSheet);
+  byId("btnReset").addEventListener("click", resetAll);
+  byId("btnZoomIn").addEventListener("click", function(){ setZoom(zoomIdx + 1); });
+  byId("btnZoomOut").addEventListener("click", function(){ setZoom(zoomIdx - 1); });
+  byId("btnZoomReset").addEventListener("click", function(){
+    if (zoomIdx === 1) toast("حجم الخط 100%");
+    else setZoom(1);
+  });
+  byId("btnRetryWrong").addEventListener("click", enterReview);
+  byId("btnExitMode").addEventListener("click", exitReview);
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!b) return;
+    if (b.dataset.act === "wrong") showWrong();
+    else printDocument(b.dataset.act === "pdf-wrong" ? "wrong" : "mine");
+  });
+  byId("btnPdf").addEventListener("click", printWithAnswers);
+  byId("btnPdf2").addEventListener("click", printWithAnswers);
+  byId("btnCopy").addEventListener("click", copyReport);
+  byId("btnTop").addEventListener("click", function(){ window.scrollTo(0,0); });
+  window.addEventListener("scroll", onScroll, {passive:true});
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (tabletView.matches){
+      if (tabletOpen && (byId("tabletNav").contains(document.activeElement) || document.activeElement === byId("btnTablet"))){
+        setTabletOpen(false, true); byId("btnTablet").focus(); onScroll();
+      }
+    } else closeSheet();
+  });
+  window.addEventListener("beforeunload", function(e){
+    if (!storageOK && answeredCount() > 0){
+      e.preventDefault();
+      e.returnValue = "إجاباتك مش محفوظة. تحب تسيب الصفحة؟";
+      return e.returnValue;
+    }
+  });
+}
+
+/* ================= print / PDF with answers ================= */
+function two(n){ return (n<10?"0":"")+n; }
+function docDate(){
+  var d = new Date();
+  return d.getFullYear() + "-" + two(d.getMonth()+1) + "-" + two(d.getDate());
+}
+function buildPrintDoc(kind){
+  kind = kind || "key";   /* key: answer sheet, mine: my solution, wrong: my mistakes */
+  var host = byId("printDoc");
+  if (!host) return;
+  var h = [], a, b, k;
+  h.push('<div class="p-head"><h1>__TITLE__ — ' + TOTAL + ' سؤال</h1>'
+    + '<p class="p-sub">' + (kind === "key" ? "كل الأسئلة مع الإجابة الصحيحة والشرح" :
+      (kind === "mine" ? "حلّي: " : "أسئلة الغلط: ") + "صح " + okCount() + " · غلط " + (answeredCount()-okCount()) + " · من " + TOTAL) + ' · ' + docDate() + '</p></div>');
+  for (a=0;a<slides.length;a++){
+    var s = slides[a];
+    for (b=0;b<s.questions.length;b++){
+      var q = s.questions[b];
+      var mine = kind === "key" ? null : answers[s.num+"-"+q.n];
+      if (kind === "wrong" && (!mine || mine === q.answer)) continue;
+      var solved = kind === "key" || !!mine;   /* unsolved ones stay unrevealed */
+      h.push('<article class="p-q">');
+      h.push('<div class="p-qh"><span class="p-n">Q'+q.n+'</span><span class="p-stem" dir="ltr">'+esc(q.text)+'</span></div>');
+      h.push('<ol class="p-opts">');
+      var ls = Object.keys(q.options);
+      for (k=0;k<ls.length;k++){
+        var L = ls[k], right = solved && (L === q.answer), bad = !!mine && L === mine && L !== q.answer;
+        h.push('<li class="p-opt'+(right?' right':'')+(bad?' wrong':'')+'"><span class="p-lt">'+L+'</span>'
+          + '<span class="p-tx" dir="ltr">'+esc(q.options[L])+'</span>'
+          + (right ? '<span class="p-mark">✓ '+(mine === L ? 'إجابتك صح' : 'الصحيح')+'</span>' : '')
+          + (bad ? '<span class="p-mark">✗ إجابتك</span>' : '') + '</li>');
+      }
+      h.push('</ol>');
+      if (!solved) h.push('<div class="p-ref">لم يتم حله · شريحة '+s.num+'</div></article>');
+      if (!solved) continue;
+      h.push('<div class="p-expl"><span class="p-expl-lbl">الشرح</span>'
+        + '<span class="p-expl-tx" dir="rtl">'+mix(q.expl)+'</span>'+whyHtml(q)+'</div>');
+      h.push('<div class="p-ref">مرجع: شريحة '+s.num+' — '
+        + '<span class="p-ref-topic" dir="ltr">'+esc(s.topic)+'</span></div>');
+      h.push('</article>');
+    }
+  }
+  host.innerHTML = h.join("");
+}
+function printWithAnswers(){ printDocument("key"); }
+function printDocument(kind){
+  if (kind === "wrong" && !wrongList().length){ toast("مفيش أسئلة غلط."); return; }
+  buildPrintDoc(kind);
+  try{
+    window.print();
+  }catch(e){
+    toast("المتصفح مش سامح بالطباعة.");
+  }
+}
+
+function init(){
+  loadState();
+  loadPrefs();
+  render();
+  buildJump();
+  for (var qid in answers){
+    if (Object.prototype.hasOwnProperty.call(answers,qid) && answers[qid]){
+      var el = byId("q-"+qid);
+      if (el) paint(el, answers[qid]);
+    }
+  }
+  for (i=0;i<slides.length;i++) updateSlideBar(slides[i].num);
+  updateHeader();
+  updateFinal();
+  updateJumpGrid();
+  bind();
+  applyZoom();
+  initFs();
+  buildPrintDoc();
+  lastSlide = slides.length ? slides[0].num : 0;
+  byId("whereNow").textContent = "شريحة " + lastSlide + " — " + slides[0].questions.length + " سؤال";
+  byId("currentTopic").textContent = slides[0].topic;
+  if (tabletView.matches) initTablet();
+  else if (tabletView.addEventListener) tabletView.addEventListener("change", initTablet, {once:true});
+  else initTablet();
+  onScroll();
+}
+
+if (document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+})();
+
+/* ---------------- hide / show the top bar ---------------- */
+var TOPBAR_KEY = "niq.topbar.v1";
+function pqBarHeight(){
+  var bar = document.querySelector(".topbar");
+  if (!bar) return;
+  var h = Math.ceil(bar.getBoundingClientRect().height);
+  document.documentElement.style.setProperty("--quiz-header", h + "px");
+}
+function setTopbarCollapsed(collapsed){
+  var bar = document.querySelector(".topbar");
+  if (!bar) return;
+  collapsed = !!collapsed;
+  bar.classList.toggle("collapsed", collapsed);
+  var c = document.getElementById("btnCollapse");
+  var x = document.getElementById("btnExpand");
+  if (c) c.setAttribute("aria-expanded", String(!collapsed));
+  if (x) x.setAttribute("aria-expanded", String(!collapsed));
+  try{ window.localStorage.setItem(TOPBAR_KEY, collapsed ? "1" : "0"); }catch(e){}
+  pqBarHeight();
+}
+(function initTopbar(){
+  var collapsed = false;
+  try{ collapsed = window.localStorage.getItem(TOPBAR_KEY) === "1"; }catch(e){}
+  var c = document.getElementById("btnCollapse");
+  var x = document.getElementById("btnExpand");
+  if (c) c.addEventListener("click", function(){ setTopbarCollapsed(true); if (x) x.focus(); });
+  if (x) x.addEventListener("click", function(){ setTopbarCollapsed(false); if (c) c.focus(); });
+  if (collapsed) setTopbarCollapsed(true);
+  window.addEventListener("resize", pqBarHeight);
+})();
+
+/* ---------------- dark mode ---------------- */
+(function initTheme(){
+  var KEY = "niq.theme.v1";
+  var root = document.documentElement;
+  function systemDark(){ try{ return window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){ return false; } }
+  function apply(mode){
+    var dark = mode === "dark" || (mode !== "light" && systemDark());
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    var b = document.getElementById("btnTheme");
+    if (b){
+      b.setAttribute("aria-pressed", dark ? "true" : "false");
+      b.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");
+      var i = b.querySelector(".thm-ico");
+      if (i) i.textContent = dark ? "☀" : "☾";
+    }
+  }
+  var saved = null;
+  try{ saved = window.localStorage.getItem(KEY); }catch(e){}
+  apply(saved || "auto");
+  var btn = document.getElementById("btnTheme");
+  if (btn) btn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try{ window.localStorage.setItem(KEY, next); }catch(e){}
+    apply(next);
+  });
+  try{
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){
+      var s2 = null; try{ s2 = window.localStorage.getItem(KEY); }catch(e){}
+      if (!s2) apply("auto");
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
