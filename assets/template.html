@@ -99,12 +99,20 @@ main{max-width:none;margin:0 auto;padding:12px 10px 40px}
 .why-i{margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--surface)}
 .why-o{direction:ltr;text-align:left;font-size:calc(13px * var(--q-scale));color:var(--muted)}
 .why-r{font-size:calc(14px * var(--q-scale));color:var(--expl-ink)}
-.tb-timer{position:fixed;inset-inline:0;bottom:0;z-index:55;display:flex;gap:10px;align-items:center;justify-content:center;
-  background:var(--surface);border-top:2px solid var(--accent);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-.tb-timer b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--accent-2)}
+.tb-timer{position:fixed;right:8px;top:8px;z-index:55;display:flex;flex-direction:column;align-items:center;gap:5px}
+#tmRing{--p:100%;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(closest-side,var(--surface) 82%,transparent 84%),conic-gradient(var(--accent) var(--p),var(--surface-4) 0);
+  box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.tb-timer b{font-size:19px;font-variant-numeric:tabular-nums;color:var(--accent-2)}
 .tb-timer.low b{color:var(--no)}
-.tb-timer button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--accent);font-weight:700}
-#tmNext{background:var(--head-bg);color:var(--head-ink)}
+.tb-timer span{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface);border-radius:99px;padding:1px 8px}
+.tb-timer button{min-height:38px;padding:0 12px;border-radius:10px;border:1.5px solid var(--accent);background:var(--surface);font-weight:700;font-size:13px}
+.tm-nav{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 18px}
+.tm-nav.swap{flex-direction:row-reverse}
+.tm-nav button{min-height:58px;min-width:36%;border-radius:14px;border:2px solid var(--accent);background:var(--surface);font-size:18px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.tm-nav #tmNext{background:var(--head-bg);color:var(--head-ink)}
+.tm-nav button:disabled{opacity:.4}
+.tm-nav #tmSwap{min-width:46px;min-height:46px;border-width:1px;color:var(--accent);box-shadow:none}
 .tm-hint{position:fixed;inset:0;z-index:70;background:rgba(12,24,30,.5);display:flex;align-items:center;justify-content:center;padding:16px}
 .tm-box{background:var(--surface);border-radius:16px;padding:16px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px}
 .tm-box h3{margin:0 0 8px;font-size:17px;line-height:1.6}
@@ -112,8 +120,9 @@ main{max-width:none;margin:0 auto;padding:12px 10px 40px}
 .tm-box label{display:block;font-size:13.5px;font-weight:700;margin:10px 0 6px}
 .tm-box input{display:block;width:100%;margin-top:4px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--surface-2);color:var(--ink)}
 #tmSetup .btn{width:100%}
-body.timing{padding-bottom:80px}
-body.timing #toast{bottom:90px}
+body.timing #toast{bottom:96px}
+@media (max-width:767px){body.timing main{padding-top:140px}}
+@media (min-width:768px){body.timing .quiz-layout{padding-inline:max(92px,var(--quiz-gutter))}}
 body.one-q .sbar,body.one-q #final{display:none}
 body.one-q .tablet-nav,body.one-q #btnJump,body.one-q #btnTablet{display:none!important}
 body.one-q .quiz-layout{grid-template-columns:minmax(0,1fr)!important}
@@ -368,6 +377,23 @@ body.fs-on .topbar{box-shadow:none}
 .topbar.collapsed .current-topic,
 .topbar.collapsed .warn{display:none}
 .topbar.collapsed .tb-mini{display:flex}
+/* collapsed: no bar at all, just the arrow and counters floating at the top left */
+.topbar.collapsed{position:fixed;inset-inline:auto;left:8px;right:auto;top:0;background:transparent;border:0;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 0 0}
+.topbar.collapsed .tb-inner{display:block;padding:0;margin:0}
+.topbar.collapsed .tb-mini{direction:ltr;gap:6px;justify-content:flex-start;align-items:center}
+.topbar.collapsed #btnExpand{background:var(--surface);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.mini-txt{display:flex;gap:6px}
+.mini-txt span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;padding:3px 6px;border-radius:11px;
+  background:var(--surface);border:1px solid var(--line);font-size:10px;line-height:1.2;white-space:nowrap}
+.mini-txt b{font-size:15px;color:var(--ink)}
+.mini-txt .mc-a b{color:var(--ok)}
+@media (max-width:767px){.topbar.collapsed ~ .quiz-layout main{padding-top:64px}
+  body.timing .topbar.collapsed ~ .quiz-layout main{padding-top:140px}}
+@media (min-width:768px){
+  .topbar.collapsed .tb-mini,.topbar.collapsed .mini-txt{flex-direction:column}
+  .topbar.collapsed ~ .quiz-layout{padding-inline:max(76px,var(--quiz-gutter))}
+  body.timing .topbar.collapsed ~ .quiz-layout{padding-inline:max(92px,var(--quiz-gutter))}
+}
 @media screen and (min-width:1000px){.tb-tools+.tb-tools{grid-row:3}}
 
 /* ---- print doc (answers edition): hidden on screen, shown only when printing ---- */
@@ -425,7 +451,7 @@ header.topbar,.quiz-layout,.modebar,.sheet,.veil,#toast,.btnrow,.tb-timer,.tm-hi
  <div class="tb-inner">
   <div class="tb-mini" id="tbMini">
     <button class="iconbtn" id="btnExpand" type="button" aria-expanded="true" aria-controls="tbTools" aria-label="إظهار الشريط العلوي" title="إظهار الشريط العلوي">⌄</button>
-    <span class="mini-txt" id="miniStats">مجاب 0 من __TOTAL__ · 0%</span>
+    <span class="mini-txt" id="miniStats" dir="rtl">مجاب 0 من __TOTAL__ · 0%</span>
   </div>
   <div class="tb-row">
     <div class="tb-title">__SHORT__<span id="whereNow"></span></div>
@@ -843,7 +869,7 @@ function updateHeader(){
   byId("chipPct").textContent = (ans ? Math.round(ok/ans*100) : 0) + "%";
   byId("progBar").style.width = (ans/TOTAL*100).toFixed(1) + "%";
   var mini = byId("miniStats");
-  if (mini) mini.innerHTML = "مجاب " + ans + " من " + TOTAL + ' · <span dir="ltr">' + (ans ? Math.round(ok/ans*100) : 0) + "%</span>";
+  if (mini) mini.innerHTML = '<span class="mc-a"><b>' + ans + '</b>مجاب</span><span class="mc-l"><b>' + (TOTAL-ans) + '</b>غير مجاب</span>';
 }
 /* ---------------- final summary ---------------- */
 function updateFinal(){
@@ -986,7 +1012,7 @@ function keepTabletCurrentInView(){
   else if (br.bottom > lr.bottom - 8) list.scrollTop += br.bottom-lr.bottom+8;
 }
 function tabletHeaderHeight(){
-  var h = Math.ceil(document.querySelector(".topbar").getBoundingClientRect().height);
+  var bar0 = document.querySelector(".topbar"); var h = bar0.classList.contains("collapsed") ? 0 : Math.ceil(bar0.getBoundingClientRect().height);
   document.documentElement.style.setProperty("--quiz-header", h+"px");
 }
 function syncTabletView(){
@@ -1303,30 +1329,37 @@ function startTimer(kind){
   var ids = [].map.call(document.querySelectorAll("#slides .q"), qid).filter(function(id){ return !answers[id]; });
   if (!ids.length){ toast("كل الأسئلة محلولة. دوس «ابدأ من جديد» الأول."); return; }
   mode = "all"; reviewIds = []; byId("modebar").classList.add("hide"); applyFilter(); updateJumpGrid();
-  T = {kind:kind, secs:Math.max(1, Math.round(kind === "all" ? v*60 : v)), ids:ids, i:0, over:false};
+  T = {kind:kind, secs:Math.max(1, Math.round(kind === "all" ? v*60 : v)), ids:ids, i:0, over:false, left:{}, done:{}};
   tmDialog(false);
   document.body.classList.add("timing");
   byId("tmBar").classList.remove("hide");
-  byId("tmNext").classList.add("hide");
-  if (kind === "one"){ document.body.classList.add("one-q"); showOne(); }
-  else { runClock(); window.scrollTo(0,0); }
+  if (kind === "one"){ document.body.classList.add("one-q"); byId("tmNav").classList.remove("hide"); showOne(); }
+  else { runClock(T.secs); window.scrollTo(0,0); }
 }
-function runClock(){
+function runClock(secs){
   clearInterval(T.id);
-  T.end = Date.now() + T.secs*1000;   /* real clock: stays right if the app is in the background */
+  T.end = Date.now() + secs*1000;   /* real clock: stays right if the app is in the background */
   T.id = setInterval(tick, 250);
   tick();
+}
+function drawClock(left){
+  byId("tmClock").textContent = left < 100 ? left : fmtT(left);
+  byId("tmRing").style.setProperty("--p", (100*left/T.secs) + "%");
+  byId("tmBar").classList.toggle("low", left <= Math.min(60, Math.ceil(T.secs*0.2)));
+  var bar = document.querySelector(".topbar");
+  byId("tmBar").style.top = (bar.classList.contains("collapsed") ? 8 : Math.max(8, bar.getBoundingClientRect().bottom + 8)) + "px";
 }
 function tick(){
   if (!T) return;
   var left = Math.max(0, Math.ceil((T.end - Date.now())/1000));
-  byId("tmClock").textContent = fmtT(left);
-  byId("tmBar").classList.toggle("low", left <= Math.min(60, Math.ceil(T.secs*0.2)));
+  T.now = left;
+  drawClock(left);
   var done = T.ids.filter(function(id){ return answers[id]; }).length;
-  byId("tmInfo").textContent = T.kind === "one" ? ("سؤال " + (T.i+1) + " من " + T.ids.length) : ("حليت " + done + " من " + T.ids.length);
+  byId("tmInfo").textContent = T.kind === "one" ? ((T.i+1) + " / " + T.ids.length) : (done + " / " + T.ids.length);
   if (!left) timeUp();
 }
 function showOne(){
+  clearInterval(T.id);
   var cur = T.ids[T.i];
   [].forEach.call(document.querySelectorAll("#slides .slide"), function(sec){
     var any = false;
@@ -1336,28 +1369,37 @@ function showOne(){
     });
     sec.classList.toggle("hide", !any);
   });
-  T.over = false;
-  byId("tmNext").classList.add("hide");
-  runClock();
+  T.over = cur in T.done;
+  navState();
+  if (T.over){ T.now = T.done[cur]; drawClock(T.now); byId("tmInfo").textContent = (T.i+1) + " / " + T.ids.length; }
+  else runClock(cur in T.left ? T.left[cur] : T.secs);
   window.scrollTo(0,0);
+}
+function navState(){
+  byId("tmPrev").disabled = T.i === 0;
+  byId("tmNext").disabled = !(T.ids[T.i] in T.done);
+  byId("tmNext").textContent = T.i + 1 < T.ids.length ? "التالي" : "النتيجة";
+}
+function finishOne(){   /* this question is over: stop its clock and unlock "next" */
+  clearInterval(T.id);
+  T.done[T.ids[T.i]] = T.now; T.over = true;
+  navState();
 }
 function timeUp(){
   clearInterval(T.id);
-  T.over = true;
-  if (T.kind === "all"){ finishTimer("خلص الوقت"); return; }
-  var el = byId("q-"+T.ids[T.i]);
-  paint(el, "");   /* reveals the right answer, records nothing */
+  if (T.kind === "all"){ T.over = true; finishTimer("خلص الوقت"); return; }
+  paint(byId("q-"+T.ids[T.i]), "");   /* reveals the right answer, records nothing */
+  finishOne();
   toast("خلص وقت السؤال");
-  showNext();
-}
-function showNext(){
-  var b = byId("tmNext");
-  b.textContent = T.i + 1 < T.ids.length ? "التالي" : "النتيجة";
-  b.classList.remove("hide");
 }
 function nextOne(){
   if (T.i + 1 >= T.ids.length){ finishTimer("خلصت الأسئلة"); return; }
   T.i++; showOne();
+}
+function prevOne(){
+  if (!T.i) return;
+  if (!(T.ids[T.i] in T.done)) T.left[T.ids[T.i]] = T.now;   /* resume later where it stopped */
+  T.i--; showOne();
 }
 function finishTimer(title){
   clearInterval(T.id);
@@ -1379,18 +1421,19 @@ function stopTimer(){
   T = null;
   document.body.classList.remove("timing", "one-q");
   byId("tmBar").classList.add("hide");
+  byId("tmNav").classList.add("hide");
   applyFilter();
 }
 function timerPicked(){
   if (!T) return;
-  if (T.kind === "one"){ clearInterval(T.id); T.over = true; showNext(); }
+  if (T.kind === "one") finishOne();
   else if (T.ids.every(function(id){ return answers[id]; })) finishTimer("خلصت قبل الوقت");
   else tick();
 }
 function initTimer(){
   document.body.insertAdjacentHTML("beforeend",
-    '<div class="tb-timer hide" id="tmBar"><b id="tmClock" dir="ltr">0:00</b><span id="tmInfo"></span>'
-    + '<button type="button" id="tmNext" class="hide">التالي</button><button type="button" id="tmStop">إنهاء</button></div>'
+    '<div class="tb-timer hide" id="tmBar"><div id="tmRing"><b id="tmClock" dir="ltr">0</b></div><span id="tmInfo" dir="ltr"></span>'
+    + '<button type="button" id="tmStop">إنهاء</button></div>'
     + '<div class="tm-hint hide" id="tmDlg" role="dialog" aria-label="المؤقت"><div class="tm-box">'
     + '<div id="tmSetup"><h3>المؤقت</h3>'
     + '<label>الوقت الكلي (بالدقايق)<input id="tmMin" type="number" min="1" inputmode="numeric" value="30"></label>'
@@ -1400,6 +1443,19 @@ function initTimer(){
     + '<p>المؤقت بيشمل الأسئلة اللي لسه ما حلّتهاش.</p></div>'
     + '<div id="tmDone" class="hide"><h3 id="tmResult"></h3></div>'
     + '<button type="button" class="btn ghost" id="tmClose">قفل</button></div></div>');
+  byId("slides").insertAdjacentHTML("afterend",
+    '<div class="tm-nav hide" id="tmNav" dir="ltr"><button type="button" id="tmPrev">السابق</button>'
+    + '<button type="button" id="tmSwap" aria-label="بدّل مكان التالي والسابق" title="بدّل حسب إيدك">⇄</button>'
+    + '<button type="button" id="tmNext">التالي</button></div>');
+  var swapped = false;
+  try{ swapped = window.localStorage.getItem("niq.hand") === "left"; }catch(e){}
+  byId("tmNav").classList.toggle("swap", swapped);
+  byId("tmSwap").onclick = function(){
+    swapped = byId("tmNav").classList.toggle("swap");
+    try{ window.localStorage.setItem("niq.hand", swapped ? "left" : "right"); }catch(e){}
+  };
+  byId("tmPrev").onclick = prevOne;
+  window.addEventListener("scroll", function(){ if (T) drawClock(T.now); }, {passive:true});
   byId("tmAll").onclick = function(){ startTimer("all"); };
   byId("tmOne").onclick = function(){ startTimer("one"); };
   byId("tmNext").onclick = nextOne;
@@ -1452,7 +1508,7 @@ var TOPBAR_KEY = "niq.topbar.v1";
 function pqBarHeight(){
   var bar = document.querySelector(".topbar");
   if (!bar) return;
-  var h = Math.ceil(bar.getBoundingClientRect().height);
+  var h = bar.classList.contains("collapsed") ? 0 : Math.ceil(bar.getBoundingClientRect().height);
   document.documentElement.style.setProperty("--quiz-header", h + "px");
 }
 function setTopbarCollapsed(collapsed){
